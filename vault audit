@@ -1,0 +1,12 @@
+# Create directory for audit logs with appropriate permissions
+mkdir -p /var/log/vault
+chown vault:vault /var/log/vault
+
+# Enable file audit device
+vault audit enable file file_path=/var/log/vault/audit.log
+
+# Verify audit device is enabled
+vault audit list
+
+# View more details about the audit device, including the targeted path/file
+vault audit list --detailed:1
